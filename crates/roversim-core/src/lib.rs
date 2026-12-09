@@ -23,7 +23,7 @@ impl DifferentialDrive {
             pose: Pose2D { x, y, theta: 0.0 },
             left_velocity: 0.0,
             right_velocity: 0.0,
-            wheel_base: 0.0,
+            wheel_base: wheel_base,
         }
     }
 
@@ -73,9 +73,10 @@ mod tests {
 
         assert!(robot.pose.x.abs() < 1e-9);
         assert!(robot.pose.y.abs() < 1e-9);
-        assert!((robot.pose.theta - 4.0).abs() < 1e-9);
-    }
 
+        let expected_theta = 4.0 - 2.0 * PI;
+        assert!((robot.pose.theta - expected_theta).abs() < 1e-9);
+    }
     #[test]
     fn stationary_robot_does_not_move() {
         let mut robot = DifferentialDrive::new(2.0, 3.0, 0.5);
