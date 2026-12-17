@@ -18,17 +18,11 @@ pub struct DifferentialDrive {
 }
 
 #[derive(Debug, Clone)]
-pub struct Position {
-    x: f64,
-    y: f64,
-}
-
-#[derive(Debug, Clone)]
 pub struct World {
     pub width: f64,
     pub height: f64,
     pub cell_resolution: f64,
-    pub origin: Position,
+    pub origin: WorldCoordinates,
 }
 
 #[derive(Debug, Error)]
@@ -40,16 +34,19 @@ pub enum WorldError {
     InvalidCoordinates,
 }
 
+#[derive(Debug, PartialEq, Clone, Copy)]
 pub struct GridDimensions {
     pub columns: i64,
     pub rows: i64,
 }
 
+#[derive(Debug, PartialEq, Clone, Copy)]
 pub struct GridCoordinates {
     pub column: i64,
     pub row: i64,
 }
 
+#[derive(Debug, PartialEq, Clone, Copy)]
 pub struct WorldCoordinates {
     pub x: f64,
     pub y: f64,
@@ -90,7 +87,7 @@ impl DifferentialDrive {
 }
 
 impl World {
-    pub fn new(width: f64, height: f64, cell_resolution: f64, origin: Position) -> Self {
+    pub fn new(width: f64, height: f64, cell_resolution: f64, origin: WorldCoordinates) -> Self {
         assert!(width > 0.0 && height > 0.0 && cell_resolution > 0.0);
 
         World {
@@ -101,7 +98,10 @@ impl World {
         }
     }
 
-    pub fn world_to_grid(&self, current_position: Position) -> Result<GridCoordinates, WorldError> {
+    pub fn world_to_grid(
+        &self,
+        current_position: WorldCoordinates,
+    ) -> Result<GridCoordinates, WorldError> {
         let x_max = self.origin.x + self.width;
 
         let y_max = self.origin.y + self.height;
